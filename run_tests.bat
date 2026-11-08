@@ -1,11 +1,17 @@
 @echo off
 chcp 65001 >nul
-echo [TESTS] Verification syntaxique et environnement Allobsi...
-python -m py_compile "%~dp0allobsi.py"
-if %ERRORLEVEL% EQU 0 (
-    echo [OK] Syntax check passed.
-) else (
-    echo [FAIL] Syntax error in allobsi.py
+cd /d "%~dp0"
+echo [TESTS] Verification de la syntaxe et de l'etat Allobsi...
+python -m py_compile allobsi.py
+if %ERRORLEVEL% NEQ 0 (
+    echo [ERREUR] Erreur de syntaxe dans allobsi.py
     exit /b 1
 )
-exit /b 0
+python allobsi.py status
+if %ERRORLEVEL% EQU 0 (
+    echo [OK] Allobsi est operationnel et pret pour publication.
+    exit /b 0
+) else (
+    echo [ERREUR] Echec du diagnostic Allobsi.
+    exit /b 1
+)

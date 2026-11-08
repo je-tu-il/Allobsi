@@ -24,9 +24,13 @@ if sys.platform == "win32":
     except Exception:
         pass
 
-# Paths configuration
-VAULT_PATH = Path(r"E:\Documents\Obsidian")
-DOCS_PATH = Path(r"E:\Documents")
+# Paths configuration - supporte variables d'environnement et arguments CLI
+def _resolve_paths():
+    vault = Path(os.environ.get("OBSIDIAN_VAULT") or (r"E:\Documents\Obsidian" if Path(r"E:\Documents\Obsidian").exists() else Path.cwd() / "Obsidian_Vault"))
+    docs = Path(os.environ.get("COURSES_PATH") or (r"E:\Documents" if Path(r"E:\Documents").exists() else Path.cwd()))
+    return vault, docs
+
+VAULT_PATH, DOCS_PATH = _resolve_paths()
 OBSIDIAN_SETTINGS_PATH = VAULT_PATH / ".obsidian"
 PLUGINS_PATH = OBSIDIAN_SETTINGS_PATH / "plugins"
 
